@@ -15,6 +15,5 @@ func (r *Repository) ReplaceRequest(item domain.Request) bool {
 func (r *Repository) RetainReceipt(item domain.CompletionReceipt) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	defer delete(r.receipts, item.Asset)
 	r.receipts[item.Asset] = item
 }

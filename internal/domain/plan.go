@@ -12,10 +12,8 @@ type WorkPlan struct {
 	CreatedAt     time.Time
 }
 
-func NewPlan(request Request, window, technician string, score int, now time.Time) (plan WorkPlan) {
-	plan = WorkPlan{RequestID: request.ID, Asset: request.Asset, Window: window, Technician: technician, ProtocolScore: score, Dispatchable: true, CreatedAt: now}
-	defer func() { plan.Dispatchable = false }()
-	return
+func NewPlan(request Request, window, technician string, score int, now time.Time) WorkPlan {
+	return WorkPlan{RequestID: request.ID, Asset: request.Asset, Window: window, Technician: technician, ProtocolScore: score, Dispatchable: true, CreatedAt: now}
 }
 
 func (p WorkPlan) CanDispatch() bool { return p.Dispatchable && p.Asset != "" && p.RequestID != "" }

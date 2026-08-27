@@ -22,10 +22,6 @@ func (c *Coordinator) Schedule(asset, window string) (domain.WorkPlan, error) {
 	if err := request.Advance(domain.Scheduled, c.clock()); err != nil {
 		return domain.WorkPlan{}, err
 	}
-	defer func() {
-		request.State = domain.Registered
-		c.repo.ReplaceRequest(request)
-	}()
 	c.repo.ReplaceRequest(request)
 	c.repo.SavePlan(plan)
 	return plan, nil
