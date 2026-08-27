@@ -1,0 +1,10 @@
+{
+  "shape": "cli",
+  "cli": {"command":"go run ./cmd/fieldcare demo","expect_output":"risk-summary","timeout_seconds":45},
+  "workflow_checks": [
+    {"workflow_id":"register-request","command":"go run ./cmd/fieldcare register --asset air-handler-7 --severity high","expect_output":"registered"},
+    {"workflow_id":"schedule-service","command":"go run ./cmd/fieldcare schedule --asset air-handler-7 --window morning","expect_output":"scheduled"},
+    {"workflow_id":"complete-work","command":"go run ./cmd/fieldcare complete --asset air-handler-7 --note inspected","expect_output":"completed"},
+    {"workflow_id":"inspect-risk","command":"go run ./cmd/fieldcare report","expect_output":"risk-summary"}
+  ]
+}
