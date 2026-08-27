@@ -4,12 +4,14 @@ import (
 	"fmt"
 	"github.com/1260124186-cc/fieldcare-orchestrator/internal/domain"
 	"github.com/1260124186-cc/fieldcare-orchestrator/internal/store"
+	"sync"
 	"time"
 )
 
 type Coordinator struct {
 	repo     *store.Repository
 	clock    func() time.Time
+	mu       sync.Mutex
 	sequence int
 }
 
@@ -21,6 +23,8 @@ func (c *Coordinator) Register(asset, severity string) (domain.Request, error) {
 	if !domain.IsKnownSeverity(severity) {
 		return domain.Request{}, domain.ErrInvalidSeverity
 	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
 	if existing, ok := c.repo.FindRequest(asset); ok {
 		return existing, nil
 	}

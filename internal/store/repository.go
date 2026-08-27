@@ -16,9 +16,13 @@ func NewRepository() *Repository {
 	return &Repository{requests: map[string]domain.Request{}, plans: map[string]domain.WorkPlan{}, receipts: map[string]domain.CompletionReceipt{}}
 }
 func (r *Repository) SaveRequest(item domain.Request) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	r.requests[item.Asset] = item
 }
 func (r *Repository) FindRequest(asset string) (domain.Request, bool) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
 	item, ok := r.requests[asset]
 	return item, ok
 }

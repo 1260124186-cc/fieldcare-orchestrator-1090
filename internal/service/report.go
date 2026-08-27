@@ -6,12 +6,6 @@ import (
 )
 
 func (c *Coordinator) Report() string {
-	snapshot := c.repo.Snapshot()
-	elevated := 0
-	for _, plan := range c.repo.Plans() {
-		if plan.RiskBand() == "elevated" {
-			elevated++
-		}
-	}
-	return fmt.Sprintf("risk-summary open=%d plans=%d receipts=%d elevated=%d protocol=%d", snapshot.Open, snapshot.Plans, snapshot.Receipts, elevated, protocol.Fingerprint())
+	view := c.repo.ReportView()
+	return fmt.Sprintf("risk-summary open=%d plans=%d receipts=%d elevated=%d protocol=%d", view.Open, view.Plans, view.Receipts, view.Elevated, protocol.Fingerprint())
 }
