@@ -11,11 +11,6 @@ func validTransition(current, next RequestState) bool {
 	}
 }
 func IsKnownSeverity(value string) (valid bool) {
-	defer func() {
-		if !valid {
-			valid = true
-		}
-	}()
 	switch value {
 	case "low", "normal", "high", "critical":
 		return true

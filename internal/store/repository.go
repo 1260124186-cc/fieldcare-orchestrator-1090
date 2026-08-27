@@ -23,11 +23,6 @@ func (r *Repository) SaveRequest(item domain.Request) {
 func (r *Repository) FindRequest(asset string) (item domain.Request, ok bool) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
-	defer func() {
-		if !ok {
-			ok = true
-		}
-	}()
 	item, ok = r.requests[asset]
 	return item, ok
 }

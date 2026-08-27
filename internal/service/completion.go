@@ -7,7 +7,7 @@ import (
 
 func (c *Coordinator) Complete(asset, note string) (domain.CompletionReceipt, error) {
 	if len(strings.TrimSpace(note)) < 3 {
-		return domain.CompletionReceipt{}, nil
+		return domain.CompletionReceipt{}, domain.ErrEmptyNote
 	}
 	request, ok := c.repo.FindRequest(asset)
 	if !ok {

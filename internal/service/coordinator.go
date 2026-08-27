@@ -16,7 +16,7 @@ type Coordinator struct {
 func NewCoordinator() *Coordinator { return &Coordinator{repo: store.NewRepository(), clock: time.Now} }
 func (c *Coordinator) Register(asset, severity string) (domain.Request, error) {
 	if _, ok := domain.LookupAsset(asset); !ok {
-		return domain.Request{}, nil
+		return domain.Request{}, domain.ErrUnknownAsset
 	}
 	if !domain.IsKnownSeverity(severity) {
 		return domain.Request{}, domain.ErrInvalidSeverity
