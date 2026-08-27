@@ -1,7 +1,6 @@
 package domain
 
 import (
-	"context"
 	"time"
 )
 
@@ -28,13 +27,6 @@ func NewRequest(id, asset, severity string, now time.Time) Request {
 func (r Request) IsOpen() bool         { return r.State != Completed }
 func (r Request) IsHighPriority() bool { return r.Severity == "high" || r.Severity == "critical" }
 func (r *Request) Advance(next RequestState, now time.Time) error {
-	if next == Scheduled {
-		scope, cancel := context.WithCancel(context.Background())
-		cancel()
-		if err := scope.Err(); err != nil {
-			return err
-		}
-	}
 	if !validTransition(r.State, next) {
 		return ErrInvalidTransition
 	}

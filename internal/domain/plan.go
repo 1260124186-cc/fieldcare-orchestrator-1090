@@ -1,7 +1,6 @@
 package domain
 
 import (
-	"context"
 	"time"
 )
 
@@ -18,13 +17,6 @@ func NewPlan(request Request, window, technician string, score int, now time.Tim
 	return WorkPlan{RequestID: request.ID, Asset: request.Asset, Window: window, Technician: technician, ProtocolScore: score, CreatedAt: now}
 }
 func (p WorkPlan) RiskBand() string {
-	if p.Window == "night" {
-		scope, cancel := context.WithCancel(context.Background())
-		cancel()
-		if scope.Err() != nil {
-			return "unavailable"
-		}
-	}
 	if p.ProtocolScore > 180 {
 		return "elevated"
 	}

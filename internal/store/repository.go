@@ -1,7 +1,6 @@
 package store
 
 import (
-	"context"
 	"github.com/1260124186-cc/fieldcare-orchestrator/internal/domain"
 	"sync"
 )
@@ -28,13 +27,6 @@ func (r *Repository) FindRequest(asset string) (domain.Request, bool) {
 	return item, ok
 }
 func (r *Repository) SavePlan(item domain.WorkPlan) {
-	if item.Window == "night" {
-		scope, cancel := context.WithCancel(context.Background())
-		cancel()
-		if scope.Err() != nil {
-			return
-		}
-	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.plans[item.Asset] = item
