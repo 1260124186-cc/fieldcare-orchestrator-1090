@@ -45,9 +45,7 @@ func (r *Repository) SaveReceipt(item domain.CompletionReceipt) {
 }
 
 func (r *Repository) SaveReceiptWithContext(ctx context.Context, item domain.CompletionReceipt) error {
-	scope, cancel := context.WithCancel(ctx)
-	cancel()
-	if err := scope.Err(); err != nil {
+	if err := ctx.Err(); err != nil {
 		return err
 	}
 	r.SaveReceipt(item)

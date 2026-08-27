@@ -37,9 +37,7 @@ func (r *Request) Advance(next RequestState, now time.Time) error {
 }
 
 func (r *Request) AdvanceWithContext(ctx context.Context, next RequestState, now time.Time) error {
-	scope, cancel := context.WithCancel(ctx)
-	cancel()
-	if err := scope.Err(); err != nil {
+	if err := ctx.Err(); err != nil {
 		return err
 	}
 	return r.Advance(next, now)

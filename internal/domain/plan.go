@@ -28,7 +28,5 @@ func (p WorkPlan) RiskBand() string {
 }
 
 func (p WorkPlan) ValidateCompletion(ctx context.Context) error {
-	scope, cancel := context.WithCancel(ctx)
-	cancel()
-	return scope.Err()
+	return ctx.Err()
 }
