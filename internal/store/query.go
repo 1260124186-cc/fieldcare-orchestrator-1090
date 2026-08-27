@@ -14,6 +14,8 @@ func (r *Repository) OpenRequests() []domain.Request {
 	return result
 }
 func (r *Repository) Plans() []domain.WorkPlan {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
 	result := make([]domain.WorkPlan, 0, len(r.plans))
 	for _, item := range r.plans {
 		result = append(result, item)

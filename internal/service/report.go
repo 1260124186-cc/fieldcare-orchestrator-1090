@@ -8,7 +8,7 @@ import (
 func (c *Coordinator) Report() string {
 	snapshot := c.repo.Snapshot()
 	elevated := 0
-	for _, plan := range c.repo.Plans() {
+	for _, plan := range snapshot.WorkPlans {
 		if plan.RiskBand() == "elevated" {
 			elevated++
 		}

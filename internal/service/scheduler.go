@@ -22,7 +22,8 @@ func (c *Coordinator) Schedule(asset, window string) (domain.WorkPlan, error) {
 	if err := request.Advance(domain.Scheduled, c.clock()); err != nil {
 		return domain.WorkPlan{}, err
 	}
-	c.repo.ReplaceRequest(request)
-	c.repo.SavePlan(plan)
+	if !c.repo.ScheduleRequest(request, plan) {
+		return domain.WorkPlan{}, domain.ErrInvalidTransition
+	}
 	return plan, nil
 }

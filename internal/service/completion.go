@@ -23,7 +23,8 @@ func (c *Coordinator) Complete(asset, note string) (domain.CompletionReceipt, er
 		return domain.CompletionReceipt{}, err
 	}
 	receipt := domain.NewReceipt(request, note, c.clock())
-	c.repo.ReplaceRequest(request)
-	c.repo.SaveReceipt(receipt)
+	if !c.repo.CompleteRequest(request, receipt) {
+		return domain.CompletionReceipt{}, domain.ErrInvalidTransition
+	}
 	return receipt, nil
 }

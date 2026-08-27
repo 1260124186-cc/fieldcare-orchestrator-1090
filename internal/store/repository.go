@@ -27,6 +27,8 @@ func (r *Repository) FindRequest(asset string) (domain.Request, bool) {
 	return item, ok
 }
 func (r *Repository) SavePlan(item domain.WorkPlan) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	r.plans[item.Asset] = item
 }
 func (r *Repository) FindPlan(asset string) (domain.WorkPlan, bool) {
