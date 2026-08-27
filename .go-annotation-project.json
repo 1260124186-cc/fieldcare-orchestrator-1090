@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "fieldcare-orchestrator",
+  "summary": "协调设施维护请求、服务排程、完工回执和风险摘要的 Go CLI 服务",
+  "project_type": "设施维护编排 CLI 服务",
+  "delivery_intro": "一款后端命令行服务，处理设备维护登记、服务排程、完工回执和风险摘要。",
+  "user_roles": ["维护协调员", "现场技术员", "可靠性负责人"],
+  "entities": ["maintenance-request", "asset", "work-plan", "completion-note", "risk-signal"],
+  "workflows": [
+    {"id":"register-request","name":"登记维护请求","actor":"维护协调员","entry":"fieldcare register","steps":["校验资产和紧急程度","创建待排程请求"],"success":"返回已登记请求","failure":"未知资产或无效紧急程度被拒绝","verification":"运行 register 并检查 registered 输出"},
+    {"id":"schedule-service","name":"安排服务窗口","actor":"维护协调员","entry":"fieldcare schedule","steps":["读取已登记请求","计算现场规则并生成工作计划"],"success":"返回已排程计划","failure":"缺失请求或不可用窗口被拒绝","verification":"运行 schedule 并检查 scheduled 输出"},
+    {"id":"complete-work","name":"提交完工回执","actor":"现场技术员","entry":"fieldcare complete","steps":["确认计划状态","保存处理说明并结束计划"],"success":"返回已完成回执","failure":"未排程请求或空说明被拒绝","verification":"运行 complete 并检查 completed 输出"},
+    {"id":"inspect-risk","name":"查看风险摘要","actor":"可靠性负责人","entry":"fieldcare report","steps":["汇总开放请求","计算风险信号"],"success":"返回风险摘要","failure":"无可用工作区时返回空摘要","verification":"运行 report 并检查 risk-summary 输出"}
+  ],
+  "module_plan": [
+    {"package":"internal/domain","workflow_ids":["register-request","schedule-service","complete-work","inspect-risk"]},
+    {"package":"internal/store","workflow_ids":["register-request","schedule-service","complete-work","inspect-risk"]},
+    {"package":"internal/service","workflow_ids":["register-request","schedule-service","complete-work","inspect-risk"]},
+    {"package":"internal/protocol","workflow_ids":["schedule-service","inspect-risk"]}
+  ],
+  "interfaces": [
+    {"name":"register command","workflow_ids":["register-request"]},
+    {"name":"schedule command","workflow_ids":["schedule-service"]},
+    {"name":"complete command","workflow_ids":["complete-work"]},
+    {"name":"report command","workflow_ids":["inspect-risk"]}
+  ]
+}
